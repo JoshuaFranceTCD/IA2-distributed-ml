@@ -6,6 +6,9 @@ Use Python 3.12 (recommended) or 3.11.Lab 10 instructions caution against Python
 From the repository root, create and activate a virtual environment, install the
 Flower app and its dependencies, set the runtime variable, then start the run:
 
+The examples use a learning rate of `0.1` and leave `local-epochs` unset, so the
+app uses its default of 1 local epoch.
+
 ```powershell
 cd quickstart-pytorch
 py -3.12 -m venv .venv
@@ -14,7 +17,7 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 $env:FLWR_DISABLE_RUNTIME_DEPENDENCY_INSTALLATION = "1"
 flwr run . local --stream `
-    --run-config "num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5" `
+    --run-config "num-server-rounds=30 learning-rate=0.1 fraction-evaluate=0.5" `
     --federation-config "num-supernodes=10"
 ```
 
@@ -37,13 +40,13 @@ the variable and start the run:
 Stop-Process -Id <ProcessId>
 $env:FLWR_DISABLE_RUNTIME_DEPENDENCY_INSTALLATION = "1"
 flwr run . local --stream `
-    --run-config "num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5" `
+    --run-config "num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5" `
     --federation-config "num-supernodes=10"
 ```
 
 Run these commands in the same PowerShell window. The run configuration uses 40
-server rounds, 2 local epochs, learning rate 0.001, evaluation fraction 0.5, and 10
-simulated clients for the IID baseline.
+server rounds, the default of 1 local epoch, learning rate 0.1, evaluation fraction
+0.5, and 10 simulated clients for the IID baseline.
 
 ## Run outputs
 
@@ -63,7 +66,7 @@ them explicitly. This setting does not affect model checkpoint saving.
 
 ```powershell
 flwr run . local --stream `
-    --run-config "num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5 save-results=false" `
+    --run-config "num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5 save-results=false" `
     --federation-config "num-supernodes=10"
 ```
 
@@ -80,7 +83,7 @@ IID run:
 
 ```powershell
 flwr run . local --stream `
-    --run-config 'num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5 data-partition="iid"' `
+    --run-config 'num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5 data-partition="iid"' `
     --federation-config "num-supernodes=10"
 ```
 
@@ -88,7 +91,7 @@ Non-IID run (label-based Dirichlet, alpha 0.5):
 
 ```powershell
 flwr run . local --stream `
-    --run-config 'num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5 data-partition="dirichlet-0.5"' `
+    --run-config 'num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5 data-partition="dirichlet-0.5"' `
     --federation-config "num-supernodes=10"
 ```
 
@@ -100,7 +103,7 @@ Non-IID run (label-based Dirichlet, alpha 1.0):
 
 ```powershell
 flwr run . local --stream `
-    --run-config 'num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5 data-partition="dirichlet-1.0"' `
+    --run-config 'num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5 data-partition="dirichlet-1.0"' `
     --federation-config "num-supernodes=10"
 ```
 
@@ -108,6 +111,6 @@ Non-IID run (label-based Dirichlet, alpha 0.1):
 
 ```powershell
 flwr run . local --stream `
-    --run-config 'num-server-rounds=40 local-epochs=2 learning-rate=0.001 fraction-evaluate=0.5 data-partition="dirichlet-0.1"' `
+    --run-config 'num-server-rounds=40 learning-rate=0.1 fraction-evaluate=0.5 data-partition="dirichlet-0.1"' `
     --federation-config "num-supernodes=10"
 ```
