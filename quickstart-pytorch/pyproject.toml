@@ -35,3 +35,4 @@ learning-rate = 0.1
 batch-size = 32
 data-partition = "iid"
 save-model = false
+save-results = true

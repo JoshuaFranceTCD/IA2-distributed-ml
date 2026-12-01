@@ -4,16 +4,16 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 runs = {
     2: {
-        "csv": Path("quickstart-pytorch\output\2 Clients Draft.csv"),
-        "seconds": 444.7,  # replace with measured elapsed seconds
+        "csv": Path("quickstart-pytorch/output/2 Clients cifar10_global_accuracy_run_12284673080016101128.csv"),
+        "seconds": 392.24,  
     },
     5: {
-        "csv": Path("quickstart-pytorch\output\5 Clients Draft.csv"),
-        "seconds":  416.58,
+        "csv": Path("quickstart-pytorch/output/5 Clients cifar10_global_accuracy_run_4523311595091530372.csv"),
+        "seconds":  295.68,
     },
     10: {
-        "csv": Path("quickstart-pytorch\output\10 Clients Draft.csv"),
-        "seconds": 416.31,
+        "csv": Path("quickstart-pytorch/output/BASELINE cifar10_global_accuracy_run_1058394295201090998.csv"),
+        "seconds": 404.48
     },
 }
 
@@ -47,3 +47,4 @@ plt.grid(axis="y", alpha=0.3)
 plt.tight_layout()
 plt.savefig("task2_runtime_by_clients.png", dpi=200)
 plt.close()
+

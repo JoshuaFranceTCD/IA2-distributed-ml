@@ -36,15 +36,22 @@ def main() -> None:
         "iid_csv",
         nargs="?",
         type=Path,
-        default=PROJECT_ROOT / "quickstart-pytorch" / "output" / "IID Data.csv",
-        help="Task 1 IID run CSV (defaults to quickstart-pytorch/output/IID Data.csv)",
+        default=PROJECT_ROOT / "quickstart-pytorch" / "output" / "BASELINE cifar10_global_accuracy_run_1058394295201090998.csv",
+        help="Task 1 IID run CSV (defaults to quickstart-pytorch/output/BASELINE cifar10_global_accuracy_run_1058394295201090998.csv)",
     )
     parser.add_argument(
         "non_iid_csv",
         nargs="?",
         type=Path,
-        default=PROJECT_ROOT / "quickstart-pytorch" / "output" / "non-iid.csv",
-        help="Task 3 Dirichlet run CSV (defaults to quickstart-pytorch/output/non-iid.csv)",
+        default=PROJECT_ROOT / "quickstart-pytorch" / "output" / "0.5d cifar10_global_accuracy_run_5818956455133392920.csv",
+        help="Task 3 Dirichlet run CSV (defaults to quickstart-pytorch/output/0.5d cifar10_global_accuracy_run_5818956455133392920.csv)",
+    )
+    parser.add_argument(
+        "alpha_0_1_csv",
+        nargs="?",
+        type=Path,
+        default=PROJECT_ROOT / "quickstart-pytorch" / "output" / "0.1d cifar10_global_accuracy_run_14342679687596571637.csv",
+        help="Task 3 Dirichlet alpha=0.1 run CSV (defaults to quickstart-pytorch/output/0.1d cifar10_global_accuracy_run_14342679687596571637.csv)",
     )
     parser.add_argument(
         "--output",
@@ -57,6 +64,7 @@ def main() -> None:
     runs = [
         ("IID", args.iid_csv, "#2563eb"),
         ("Non-IID (Dirichlet, alpha=0.5)", args.non_iid_csv, "#dc2626"),
+        ("Non-IID (Dirichlet, alpha=0.1)", args.alpha_0_1_csv, "#16a34a"),
     ]
     metrics = [(label, read_metrics(path), color) for label, path, color in runs]
 

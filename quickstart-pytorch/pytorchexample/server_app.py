@@ -28,6 +28,7 @@ def main(grid: Grid, context: Context) -> None:
     fraction_evaluate: float = context.run_config["fraction-evaluate"]
     num_rounds: int = context.run_config["num-server-rounds"]
     lr: float = context.run_config["learning-rate"]
+    save_results: bool = context.run_config["save-results"]
 
     # Load global model
     global_model = Net()
@@ -51,19 +52,22 @@ def main(grid: Grid, context: Context) -> None:
     elapsed_time = time.perf_counter() - start
     print(f"Server run time: {elapsed_time:.2f} seconds")
     
-    output_dir = Path.cwd() / "output"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    run_id = context.run_id
-    csv_path = output_dir / f"cifar10_global_accuracy_run_{run_id}.csv"
-    plot_path = output_dir / f"cifar10_global_accuracy_run_{run_id}.png"
-    loss_plot_path = output_dir / f"cifar10_global_loss_run_{run_id}.png"
+    if save_results:
+        output_dir = Path.cwd() / "output"
+        output_dir.mkdir(parents=True, exist_ok=True)
+        run_id = context.run_id
+        csv_path = output_dir / f"cifar10_global_accuracy_run_{run_id}.csv"
+        plot_path = output_dir / f"cifar10_global_accuracy_run_{run_id}.png"
+        loss_plot_path = output_dir / f"cifar10_global_loss_run_{run_id}.png"
 
-    save_global_accuracy_csv(result.evaluate_metrics_serverapp, csv_path)
-    plot_accuracy_csv(csv_path, plot_path)
-    plot_loss_csv(csv_path, loss_plot_path)
-    print(f"\nGlobal test accuracy CSV saved to {csv_path}")
-    print(f"CIFAR-10 test accuracy plot saved to {plot_path}")
-    print(f"CIFAR-10 test loss plot saved to {loss_plot_path}")
+        save_global_accuracy_csv(result.evaluate_metrics_serverapp, csv_path)
+        plot_accuracy_csv(csv_path, plot_path)
+        plot_loss_csv(csv_path, loss_plot_path)
+        print(f"\nGlobal test accuracy CSV saved to {csv_path}")
+        print(f"CIFAR-10 test accuracy plot saved to {plot_path}")
+        print(f"CIFAR-10 test loss plot saved to {loss_plot_path}")
+    else:
+        print("\nResult CSV and plot saving is disabled for this run.")
 
     if context.run_config["save-model"]:
         # Save final model to disk

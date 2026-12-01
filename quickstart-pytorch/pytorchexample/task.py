@@ -55,16 +55,22 @@ def load_data(
     if cache_key not in fds:
         if data_partition == "iid":
             partitioner = IidPartitioner(num_partitions=num_partitions)
-        elif data_partition == "dirichlet-0.5":
+        elif data_partition in {"dirichlet-0.1", "dirichlet-0.5", "dirichlet-1.0"}:
+            alpha = {
+                "dirichlet-0.1": 0.1,
+                "dirichlet-0.5": 0.5,
+                "dirichlet-1.0": 1.0,
+            }[data_partition]
             partitioner = DirichletPartitioner(
                 num_partitions=num_partitions,
                 partition_by="label",
-                alpha=0.5,
+                alpha=alpha,
                 seed=42,
             )
         else:
             raise ValueError(
-                "data_partition must be 'iid' or 'dirichlet-0.5', "
+                "data_partition must be 'iid', 'dirichlet-0.1', "
+                "'dirichlet-0.5', or 'dirichlet-1.0', "
                 f"got {data_partition!r}"
             )
         fds[cache_key] = FederatedDataset(
@@ -126,3 +132,4 @@ def test(net, testloader, device):
     accuracy = correct / len(testloader.dataset)
     loss = loss / len(testloader)
     return loss, accuracy
+
