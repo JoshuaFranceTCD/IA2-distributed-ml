@@ -34,5 +34,6 @@ local-epochs = 1
 learning-rate = 0.1
 batch-size = 32
 data-partition = "iid"
+dataset = "cifar10"
 save-model = false
 save-results = true

@@ -21,6 +21,30 @@ flwr run . local --stream `
     --federation-config "num-supernodes=10"
 ```
 
+## Run CIFAR-100
+
+CIFAR-10 remains the default. To run the same Flower app on CIFAR-100, add
+`dataset="cifar100"` to the run configuration. The app uses CIFAR-100's 100 fine
+labels and saves outputs with a `cifar100_` prefix, separate from CIFAR-10 runs.
+Keep the remaining run settings equal to the Task 1 baseline when using this as
+the additional-dataset experiment:
+
+```powershell
+flwr run . local --stream `
+    --run-config 'num-server-rounds=30 learning-rate=0.1 fraction-evaluate=0.5 dataset="cifar100"' `
+    --federation-config "num-supernodes=10"
+```
+
+Each CIFAR-100 run also writes a long-form superclass-accuracy CSV and a
+superclass-by-round heatmap. To regenerate the heatmap from the CSV:
+
+```powershell
+python plot_cifar100_superclass_heatmap.py quickstart-pytorch\output\cifar100_superclass_accuracy_run_<run-id>.csv
+```
+
+Omitting `dataset` selects CIFAR-10. The optional values currently supported are
+`cifar10` and `cifar100`.
+
 `pip install -e .` installs the dependencies listed in `quickstart-pytorch/pyproject.toml`
 and the `pytorchexample` app. The environment variable tells Flower not to reinstall
 those dependencies at run time. Flower may keep its managed local SuperLink running

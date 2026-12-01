@@ -1,0 +1,436 @@
+%% =====================================================================
+%%  A0 PORTRAIT POSTER (841 x 1189 mm) -- Federated Learning
+%%  CSU44000 Internet Applications -- Assignment 2
+%%
+%%  Style: white header with navy title, navy section headings, thin grey
+%%  dividers, footer with repository link + references, Source Sans.
+%%
+%%  * Compile with pdfLaTeX (Overleaf default).
+%%  * Text in [SQUARE BRACKETS] is a placeholder: replace it.
+%%  * Grey framed boxes are figure placeholders. Replace a \FigBox{...} line with
+%%        \begin{center}
+%%          \includegraphics[width=\linewidth]{figures/my_plot.pdf}\\[4mm]
+%%          \FigCaption{Fig.~X: your caption}
+%%        \end{center}
+%%  * Font sizes (class option 25pt):
+%%        body text        24.9 pt   (\normalsize)
+%%        section headings 43 pt     (\LARGE, set by tikzposter)
+%%        poster title     96 pt     (\PosterTitleFont)
+%%  * Column balance: change the HEIGHT argument (mm) of \FigBox.
+%%  * IMPORTANT: a line that starts with [ ... ] directly after \\ or \item
+%%    must be wrapped in braces, e.g. {[VALUE]}, or LaTeX reads it as an option.
+%% =====================================================================
+
+\documentclass[25pt, a0paper, portrait,
+               margin=0mm, innermargin=22mm,
+               colspace=20mm, subcolspace=10mm,
+               blockverticalspace=6mm]{tikzposter}
+
+% ---------------------------------------------------------------------
+%  Packages
+% ---------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+% Source Sans (as in the reference poster). Falls back to Helvetica if the
+% package is missing; Overleaf has it.
+\IfFileExists{sourcesanspro.sty}{%
+  \usepackage[default]{sourcesanspro}%
+}{%
+  \usepackage{lmodern}\usepackage[scaled]{helvet}%
+  \renewcommand{\familydefault}{\sfdefault}%
+}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{amssymb}
+\usepackage{url}
+
+% ---------------------------------------------------------------------
+%  Colours (taken from the reference poster)
+% ---------------------------------------------------------------------
+\definecolor{HeaderBlue}{HTML}{0569B9}   % header band
+\definecolor{Heading}{HTML}{0C447C}      % section headings (navy)
+\definecolor{Accent}{HTML}{2A78D6}       % badges, bullets, finding bars
+\definecolor{FooterBg}{HTML}{EAF2FC}     % footer band / light boxes
+\definecolor{RuleGrey}{HTML}{D3D9E1}     % dividers + table rules
+\definecolor{TextDark}{HTML}{1E2329}
+\definecolor{TextMuted}{HTML}{6B7480}
+\definecolor{PlaceholderGrey}{HTML}{ECEEF1}
+\definecolor{PlaceholderFrame}{HTML}{B8BEC7}
+
+\definecolorstyle{RefStyle}{%
+  \colorlet{colorOne}{HeaderBlue}\colorlet{colorTwo}{FooterBg}\colorlet{colorThree}{white}
+}{%
+  \colorlet{backgroundcolor}{white}
+  \colorlet{framecolor}{white}
+  \colorlet{titlefgcolor}{Heading}
+  \colorlet{titlebgcolor}{white}
+  \colorlet{blocktitlebgcolor}{white}
+  \colorlet{blocktitlefgcolor}{Heading}
+  \colorlet{blockbodybgcolor}{white}
+  \colorlet{blockbodyfgcolor}{TextDark}
+  \colorlet{innerblocktitlebgcolor}{white}
+  \colorlet{innerblocktitlefgcolor}{Heading}
+  \colorlet{innerblockbodybgcolor}{FooterBg}
+  \colorlet{innerblockbodyfgcolor}{TextDark}
+  \colorlet{notefgcolor}{TextDark}
+  \colorlet{notebgcolor}{FooterBg}
+  \colorlet{noteframecolor}{Accent}
+}
+\usecolorstyle{RefStyle}
+
+% ---------------------------------------------------------------------
+%  Styles
+% ---------------------------------------------------------------------
+\usebackgroundstyle{Empty}
+\usetitlestyle{Filled}
+
+% Blocks: plain heading, no box; thin grey divider under each block
+\defineblockstyle{RefBlock}{
+  titlewidthscale=1, bodywidthscale=1, titleleft,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=0pt, roundedcorners=0, linewidth=0pt,
+  titleinnersep=4mm, bodyinnersep=4mm
+}{
+  \draw[draw=RuleGrey, line width=0.6mm]
+    ([yshift=-4mm]blockbody.south west) -- ([yshift=-4mm]blockbody.south east);
+}
+\useblockstyle{RefBlock}
+
+% Block with no divider (used for the last block of a column)
+\defineblockstyle{RefBlockLast}{
+  titlewidthscale=1, bodywidthscale=1, titleleft,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=0pt, roundedcorners=0, linewidth=0pt,
+  titleinnersep=4mm, bodyinnersep=4mm
+}{}
+
+% Remove the small "LaTeX TikZposter" credit in the corner
+\tikzposterlatexaffectionproofoff
+
+% Table rules in light grey
+\arrayrulecolor{RuleGrey}
+\setlength{\heavyrulewidth}{0.8mm}
+\setlength{\lightrulewidth}{0.5mm}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Lists: small accent bullets, compact
+\setlist[itemize]{leftmargin=10mm, itemsep=3mm, topsep=3mm,
+                  label={\color{Accent}\raisebox{0.15ex}{\scriptsize$\blacksquare$}}}
+
+% ---------------------------------------------------------------------
+%  Helper macros
+% ---------------------------------------------------------------------
+\newcommand{\PosterTitleFont}{\fontsize{96}{108}\selectfont\bfseries}
+
+% Small tracked label, e.g. "WHAT THE RUNS SHOW"
+\newcommand{\SmallLabel}[1]{%
+  \par\vspace{3mm}{\fontsize{24}{28}\selectfont\bfseries\color{Accent}%
+  \addfontfeature{LetterSpace=8}#1}\par\vspace{1mm}}
+\providecommand{\addfontfeature}[1]{}   % no-op under pdfLaTeX
+
+% Figure caption style
+\newcommand{\FigCaption}[1]{{\itshape\color{TextMuted}#1}}
+
+% Use supplied artwork when present; show a size-matched placeholder in local previews otherwise.
+\newcommand{\PosterGraphic}[3]{%
+  \IfFileExists{#1}{\includegraphics[width=#2]{#1}}{%
+    \fcolorbox{PlaceholderFrame}{PlaceholderGrey}{%
+      \parbox[c][#3mm][c]{\dimexpr#2-2mm\relax}{%
+        \centering\color{TextMuted}\large\bfseries Missing artwork}}}}
+
+% \FigBox{width (fraction of \linewidth)}{height in mm}{label}{caption}
+\newcommand{\FigBox}[4]{%
+  \begin{center}
+    \setlength{\fboxsep}{0pt}\setlength{\fboxrule}{1mm}%
+    \fcolorbox{PlaceholderFrame}{PlaceholderGrey}{%
+      \parbox[c][#2mm][c]{\dimexpr#1\linewidth-2mm\relax}{%
+        \centering\color{TextMuted}\large\bfseries #3}}%
+    \\[4mm]
+    \FigCaption{#4}
+  \end{center}%
+}
+
+% Key finding with a blue bar on the left: \Finding{headline}{one sentence}
+\newcommand{\Finding}[2]{%
+  \par\noindent
+  \begin{tabular}{@{}!{\color{Accent}\vrule width 2.5mm}@{\hspace{8mm}}p{\dimexpr\linewidth-14mm\relax}@{}}
+    {\fontsize{38}{44}\selectfont\bfseries\color{Heading}#1}\\[1mm]
+    #2
+  \end{tabular}\par\vspace{5mm}}
+
+% ---------------------------------------------------------------------
+%  HEADER: logo | divider | title, module, school | authors + IDs (right)
+% ---------------------------------------------------------------------
+\settitle{%
+  \begin{minipage}[c]{230mm}
+    % ===== LOGO =====================================================
+    \PosterGraphic{tcd_logo.png}{230mm}{55}
+  \end{minipage}%
+  \hspace{14mm}%
+  {\color{RuleGrey}\rule[-46mm]{1mm}{92mm}}% vertical divider
+  \hspace{16mm}%
+  \begin{minipage}[c]{\dimexpr\linewidth-275mm-170mm\relax}
+    \raggedright
+    % ===== PROJECT TITLE (>= 90 pt) ==================================
+    {\PosterTitleFont\color{Heading} Federated Learning on CIFAR-10 with Flower\par}
+    \vspace{6mm}
+    % ===== MODULE (fixed) ===========================================
+    {\fontsize{40}{48}\selectfont\bfseries\color{TextDark} CSU44000 Internet Applications Assignment 2\par}
+    \vspace{3mm}
+    % ===== SCHOOL (fixed) ===========================================
+    {\fontsize{30}{37}\selectfont\color{TextMuted} School of Computer Science and Statistics, Trinity College Dublin\par}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[c]{170mm}
+    \raggedleft
+    % ===== AUTHORS / TEAM (right-aligned) ============================
+    {\fontsize{40}{50}\selectfont\bfseries\color{TextDark} Joshua France\\ Johnston Zhao \par}
+    \vspace{5mm}
+    % ===== STUDENT Emails (right-aligned) ===============================
+    {\fontsize{36}{44}\selectfont\color{TextMuted} jfrance@tcd.ie\\ johnstoz@tcd.ie\par}
+  \end{minipage}%
+}
+\title{[PROJECT TITLE]}\author{[Authors]}\institute{[Institute]}  % required dummies
+
+% Height reserved for the footer at the bottom of the page
+\newlength{\FooterHeight}\setlength{\FooterHeight}{80mm}
+
+% =====================================================================
+\begin{document}
+\color{TextDark}
+
+\maketitle[width=841mm, titletotopverticalspace=0mm,
+           titletoblockverticalspace=16mm, innersep=13mm, roundedcorners=0,
+           linewidth=0mm]
+
+% Thin grey line separating the header from the body
+\draw[draw=RuleGrey, line width=0.8mm]
+  (-0.5\paperwidth+22mm, \titleposbottom-8mm) -- ++(\paperwidth-44mm, 0);
+
+% =====================================================================
+%  BODY: 3 columns, read left -> right, top -> bottom
+% =====================================================================
+\begin{columns}
+
+% ---------------------------------------------------------------------
+%  COLUMN 1  --  context & design
+% ---------------------------------------------------------------------
+\column{0.333}
+
+% -- Problem & Motivation ----------------------------------------------
+%    3-5 sentences: problem, why it matters, aim of the project.
+\block{1. Problem \& Motivation}{
+  \textbf{Problem:} Federated learning trains a shared model across various clients, keeping data on local devices and reducing the need to transfer sensitive or large datasets. Its performance, however, may vary with the number of clients involved and how their data is distributed. These factors can affect model accuracy and training time.\\[4mm]
+
+  \textbf{Aim: }Compare federated learning performance on CIFAR-10 with different client numbers and IID vs non-IID data.
+}
+
+% -- System Architecture -----------------------------------------------
+%    Large diagram: server, clients, communication flow, aggregation.
+\block{2. System Architecture}{
+  \PosterGraphic{fed_client_server.jpg}{\linewidth}{75}
+\FigCaption{Traditional client--server FL setup \textsuperscript{[1]}}
+
+  
+  The server sends a global model to clients, which train it locally using their own data. They send their model updates back to the server which aggregates them to produce a global model
+}
+
+% -- Model Design --------------------------------------------------------
+%    Figure of the model + compact layer table.
+\useblockstyle{RefBlockLast}
+\block{3. Model Design}{
+  
+  \begin{center}
+  \begin{tabularx}{\linewidth}{@{}l L L@{}}
+    \toprule
+    \textcolor{TextMuted}{\textbf{Layer}} & \textcolor{TextMuted}{\textbf{Type / Config}} & \textcolor{TextMuted}{\textbf{Output shape}} \\
+        \midrule
+        1 & Conv2d ($5 \times 5$, $3 \rightarrow 6$) + ReLU & $6 \times 28 \times 28$ \\
+        2 & MaxPool ($2 \times 2$) & $6 \times 14 \times 14$ \\
+        3 & Conv2d ($5 \times 5$, $6 \rightarrow 16$) + ReLU & $16 \times 10 \times 10$ \\
+        4 & MaxPool ($2 \times 2$) & $16 \times 5 \times 5$ \\
+        5 & Flatten + Linear ($400 \rightarrow 120$) + ReLU & $120$ \\
+        6 & Linear ($120 \rightarrow 84$) + ReLU & $84$ \\
+        7 & Linear ($84 \rightarrow 10$) & $10$ classes \\
+  \end{tabularx}\\[3mm]
+  \FigCaption{[Table 1: Model Design]}
+  \end{center}
+  Using Flower's CIFAR-10 setup, the CNN uses two convolutional layers to extract image features and max-pooling to reduce dimensions. Three fully connected layers then classify images into CIFAR-10 categories. ReLU activation introduces non-linearity.
+}
+% -- Experimental Setup -----------------------------------------------
+\block{4. Experimental Setup}{
+  \begin{center}
+  \begin{tabularx}{\linewidth}{@{}L L@{}}
+    \toprule
+    \textcolor{TextMuted}{\textbf{Parameter}} & \textcolor{TextMuted}{\textbf{Value}} \\
+    \midrule
+    Rounds              & 30 \\
+    Local epochs        & 1 \\
+    Learning rate       & 0.01 \\
+    Batch size          & 32 \\
+    Clients             & 10 \\
+    Partitioner         & IID \\
+    Hardware            & Intel Core Ultra 5 \\
+    Strategy           & FedAvg\\
+    \bottomrule
+  \end{tabularx}\\[3mm]
+  \FigCaption{[Table 2: Initial Setup]}
+  \end{center}
+}
+\useblockstyle{RefBlock}
+
+% ---------------------------------------------------------------------
+%  COLUMN 2  --  setup & first experiments
+% ---------------------------------------------------------------------
+\column{0.333}
+
+
+
+% -- Task 1 -- Baseline ------------------------------------------------
+\block{5. Task 1 -- Baseline}{
+  \includegraphics[width=0.88\linewidth]{task1_baseline_vs_001.png}\\[1mm]
+  We settled on a learning rate of 0.01 for our baseline, recognising the default 0.001 would not meet our 50\% accuracy target.The Baseline reaches the 50\% accuracy mark at round 5. 
+}
+
+
+% -- Task 2 -- Number of Clients ---------------------------------------
+\useblockstyle{RefBlock}
+\block{6. Task 2 -- Number of Clients}{
+
+  % Accuracy curves
+  \begin{center}
+    \includegraphics[width=0.88\linewidth]{task2_accuracy_by_round.png}\\[1mm]
+    \FigCaption{[Fig.~4: trends in test accuracy by rounds.]}
+  \end{center}
+
+
+
+  % Results table
+  \begin{center}
+  \begin{tabularx}{\linewidth}{@{}L L L@{}}
+    \toprule
+    \textcolor{TextMuted}{\textbf{Clients}} &
+    \textcolor{TextMuted}{\textbf{Training time(mins) }}&
+    \textcolor{TextMuted}{\textbf{Final accuracy}} \\
+    \midrule
+    2  & 393 & 60.13\% \\
+    5  & 295 & 63.57\% \\
+    10 & 404 & 60.2\% \\
+    \bottomrule
+  \end{tabularx}\\[3mm]
+  \FigCaption{[Table 3: Training Metrics.]}
+  \end{center}
+
+ \SmallLabel{Trends in accuracy}
+
+  Accuracy increased gradually each round, before levelling out. A low number of clients generally resulted in higher accuracy, especially at early rounds.\\[3mm]
+  
+}
+\useblockstyle{RefBlock}
+
+\useblockstyle{RefBlockLast}
+% -- Task 3 -- IID vs non-IID ------------------------------------------
+%    Figure: figures/task3_data_distribution_comparison.png  (accuracy + loss, 30 rounds)
+\block{7. Task 3 -- IID vs non-IID}{
+  \begin{center}
+    \PosterGraphic{task3_iid_vs_noniid.jpg}{0.90\linewidth}{90}\\[1mm]
+    \FigCaption{Fig.~5: Test accuracy (left) and loss (right), IID vs non-IID ($\alpha=0.5$ and $\alpha=0.1$).}
+  \end{center}
+  % Note on the Dirichlet alpha used
+  \textbf{Non-IID splits:} Dirichlet, $\alpha = 0.5$ and $\alpha = 0.1$.
+  \SmallLabel{WHAT THE RUNS SHOW}
+  {\fontsize{24}{28}\selectfont
+  \begin{itemize}[itemsep=0.5mm,topsep=0.5mm]
+    \item {At round 30, IID has the highest accuracy (\textbf{60.2\%}), followed\
+           by $\alpha=0.5$ (\textbf{58.0\%}) and $\alpha=0.1$ (\textbf{48.9\%}).}
+    \item {The $\alpha=0.5$ run ends with the lowest loss (1.18), compared with\
+           IID (1.34) and $\alpha=0.1$ (1.42); IID loss rises after about round 16.}
+    \item {Stronger skew ($\alpha=0.1$) performs worse in both final accuracy\
+           and loss. With one run per setting, more seeds are needed to tell\
+           whether these differences hold consistently.}
+  \end{itemize}
+  }
+}
+
+
+\useblockstyle{RefBlock}
+
+% ---------------------------------------------------------------------
+%  COLUMN 3  --  Task 4 and conclusions
+% ---------------------------------------------------------------------
+\column{0.333}
+
+
+% -- Task 4 -- Results Dashboard and CIFAR-100 results -----------------
+%    Figures: dashboard overview and CIFAR-100 accuracy analysis
+\block{8. Task 4 -- Results Dashboard}{
+  \begin{center}
+    \PosterGraphic{task4_dashboard.png}{0.88\linewidth}{70}\\[1mm]
+    \FigCaption{Fig.~6: Dashboard, Overview tab.}
+  \end{center}
+  {\fontsize{20}{24}\selectfont Single page web dashboard for Tasks~1--3. runs in any
+  browser, no install. It shows an overview and one tab per task, with accuracy, loss toggle,
+  and hover tooltips. Task~2 runtimes and Task~3 per-round accuracy gap.}
+
+  \begin{center}
+    \includegraphics[width=0.88\linewidth]{quickstart-pytorch/output/task4_cifar100_results_run_15629727370659931030.png}\\[1mm]
+  \end{center}
+  \textit{input here}
+}
+
+% -- Key Findings (highlighted: blue bar + large headline) --------------
+%    \Finding{short headline / number}{one supporting sentence}
+%    Keep to 3 so the column stays above the footer line.
+\block{9. Key Findings}{
+    \Finding{Fewer clients, higher accuracy}{After 30 rounds, test accuracy dropped as the number of clients increased:
+    60.9\% (2), 50.6\% (5) and 42.9\% (10), while each client trains on a smaller share of the data.}
+    \Finding{Moderate skew had little impact}{With Dirichlet $\alpha = 0.5$, non-IID finished within
+    ${\approx}2$\,pp of IID, so moderate label skew did not dramatically slow FedAvg here.}
+  % \Finding{[FINDING 4 HEADLINE]}{[One supporting sentence.]}   % optional
+  % \Finding{[FINDING 5 HEADLINE]}{[One supporting sentence.]}   % optional
+  \vspace{-6mm}
+}
+
+% -- Limitations & Future Work -----------------------------------------
+\useblockstyle{RefBlockLast}
+\block{10. Limitations \& Future Work}{Each setting was run once, and all clients ran in simulation on one machine, so the results do not capture run-to-run variance or real network costs.\\[1mm]
+
+Future work: repeat each run over several seeds, test stronger skew, and train longer to check whether 5 and 10 clients eventually reach the 2-client accuracy.
+}
+\useblockstyle{RefBlock}
+
+\end{columns}
+
+% =====================================================================
+%  FOOTER (fixed to the bottom of the page): repository link | references
+% =====================================================================
+\draw[draw=RuleGrey, line width=0.8mm]
+  ([xshift=22mm, yshift=\FooterHeight]bottomleft) -- ++(\paperwidth-44mm, 0);
+\node[anchor=north west, inner sep=0pt]
+     at ([xshift=26mm, yshift=\FooterHeight-10mm]bottomleft) {%
+  \begin{minipage}[t]{\dimexpr\paperwidth-52mm\relax}
+    \begin{minipage}[t]{0.34\linewidth}
+      % ----- Code repository -----
+      {\fontsize{29}{34}\selectfont\bfseries\color{Heading} Code repository\par}\vspace{4mm}
+      {\bfseries https://gitlab.scss.tcd.ie/jfrance/IA2-distributed-ml\par}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.62\linewidth}
+      % ----- References (small font) -----
+      {\fontsize{29}{34}\selectfont\bfseries\color{Heading} References\par}\vspace{4mm}
+      \fontsize{20}{25}\selectfont
+          {[1]}~Li, Haiao \& Ge, Lina \& Tian, Lei. (2024). Survey: federated learning data security and privacy-preserving in edge-Internet of Things. Artificial Intelligence Review\\
+          
+          {[2]}~Flower Labs GmbH (n.d.) Run simulations. Flower Framework. Available at: https://flower.ai/docs/framework/how-to-run-simulations.html\\
+          
+          
+          
+
+    \end{minipage}
+  \end{minipage}};
+
+\end{document}
+
